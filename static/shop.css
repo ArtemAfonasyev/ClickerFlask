@@ -1,0 +1,456 @@
+/* Основные стили страницы */
+body {
+    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', 
+                    'Helvetica Neue', Arial, sans-serif;
+    background-color: #f0f8ff;
+    text-align: center;
+    padding: 20px;
+    background-image: radial-gradient(circle, #e6f7ff, #cceeff);
+    min-height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    padding: 30px; /* Увеличил паддинг для более комфортного расположения */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    max-width: 1000px;
+    margin: 20px auto;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Убираем картинку тележки из шапки */
+.logo i {
+    display: none;  /* Скрыть иконку тележки */
+}
+
+/* Шапка */
+.logo {
+    margin-bottom: 30px; /* Больше отступа между логотипом и остальной частью */
+}
+
+h1 {
+    color: #ff6b6b;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    font-size: 2rem;  /* Уменьшил размер шрифта */
+}
+
+/* Отображение очков */
+.points-display {
+    font-size: 1.2rem;
+    color: #5f27cd;
+    margin: 20px 0;
+    font-weight: bold;
+    background-color: #f0e6ff;
+    padding: 15px;
+    border-radius: 10px;
+    border: 2px dashed #a68ed8;
+}
+
+/* Стили для сетки товаров */
+.shop-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); /* Меньше блоки */
+    gap: 20px; /* Уменьшение расстояния между блоками */
+    margin: 30px 0;
+}
+
+.shop-item {
+    background-color: #fff;
+    border-radius: 15px;
+    padding: 12px;  /* Уменьшил отступы */
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border: 1px solid #e0e0e0;
+    font-size: 0.9rem;  /* Уменьшил размер шрифта */
+}
+
+.shop-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    border-color: #c4a8ff;
+}
+
+.shop-item img {
+    width: 60px; /* Уменьшил размеры изображений */
+    height: 60px;
+    object-fit: contain;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.2));
+    transition: transform 0.3s;
+}
+
+.shop-item:hover img {
+    transform: scale(1.1);
+}
+
+.shop-item h3 {
+    color: #5f27cd;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.shop-item p {
+    color: #555;
+    margin: 8px 0;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.price {
+    font-weight: bold;
+    color: #ff6b6b !important;
+    font-size: 1.1rem;  /* Уменьшил размер шрифта */
+    margin: 12px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.price i {
+    font-size: 1rem;
+}
+
+.buy-button {
+    display: inline-block;
+    background: linear-gradient(135deg, #4CAF50, #2E8B57);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    margin-top: 15px;
+    transition: all 0.3s;
+    font-weight: bold;
+    width: 90%; /* Сделаем кнопки не такими широкими */
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 1rem;
+    box-shadow: 0 4px 0 #2E8B57;
+    position: relative;
+    overflow: hidden;
+}
+
+.buy-button:hover {
+    background: linear-gradient(135deg, #3e8e41, #2E8B57);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #2E8B57;
+}
+
+.buy-button:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #2E8B57;
+}
+
+/* Стили для сообщений */
+.flashes {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px 0;
+}
+
+.flashes li {
+    padding: 10px 15px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.flashes .success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.flashes .error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* Навигационные ссылки */
+.top-nav {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: #5f27cd;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px 15px;
+    border-radius: 25px;
+    transition: all 0.3s;
+    background-color: #f0e6ff;
+    border: 2px solid #d9c7ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 120px;
+    font-size: 0.9rem;
+}
+
+.nav-links a:hover {
+    background-color: #5f27cd;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 10px rgba(95, 39, 205, 0.3);
+}
+
+.nav-links a i {
+    font-size: 1rem;
+}
+
+/* Анимации */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.highlight {
+    animation: pulse 1s infinite;
+}
+
+.flash-message {
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    animation: slideIn 0.3s, fadeOut 0.5s 2.5s forwards;
+}
+
+.flash-message.success {
+    background-color: #4CAF50;
+}
+
+.flash-message.error {
+    background-color: #f44336;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+        width: 95%;
+    }
+    
+    .shop-items {
+        grid-template-columns: 1fr;
+    }
+    
+    .top-nav {
+        flex-direction: row;
+        gap: 10px;
+    }
+    
+    .nav-links a {
+        padding: 8px 12px;
+        font-size: 0.8rem;
+        min-width: auto;
+    }
+    
+    .logo h1 {
+        font-size: 1.5rem;
+    }
+    
+    .points-display {
+        font-size: 1rem;
+        padding: 10px;
+    }
+    
+    .shop-item {
+        padding: 15px;
+    }
+    
+    .buy-button {
+        padding: 10px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .top-nav {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .nav-links a {
+        width: 100%;
+    }
+    
+    .shop-item {
+        padding: 12px;
+    }
+    
+    .buy-button {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+    }
+    
+    .price {
+        font-size: 1rem;
+    }
+}
+
+
+
+/* Устанавливаем box-sizing для всех элементов */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Ограничиваем ширину кнопок */
+.buy-button {
+  max-width: 100%;
+  width: auto;
+  padding: 10px 20px;
+}
+
+
+
+* {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  
+
+.container {
+padding: 20px;
+}
+
+
+* {
+    box-sizing: border-box;
+  }
+
+  
+.shop-item {
+padding: 12px;
+    font-size: 0.9rem;
+  }
+
+.shop-item img {
+    width: 60px;
+    height: 60px;
+}
+
+.flash-message {
+    padding: 10px 15px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    color: white;
+    animation: slideIn 0.3s ease-out;
+}
+
+.flash-message.success {
+    background-color: #4CAF50;
+}
+
+.flash-message.error {
+    background-color: #F44336;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+/* 
+.buy-button.purchased {
+    background-color: gray;
+    cursor: not-allowed;
+} */
+
+
+/* Стили для страницы "О разработчиках" */
+.developer-team {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    margin-top: 40px;
+    flex-wrap: wrap; /* Элементы будут переноситься на следующую строку на маленьких экранах */
+}
+
+.developer {
+    text-align: center;
+    width: 200px;
+    margin-bottom: 20px; /* Добавляем отступ снизу для мобильных */
+    flex: 1 1 45%; /* Сделаем блоки гибкими, чтобы они не выходили за экран */
+}
+
+.developer img {
+    width: 100%;
+    height: auto;
+    border-radius: 50%;
+    margin-bottom: 10px;
+}
+
+.developer h3 {
+    font-size: 1.2em;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.developer p {
+    font-size: 1em;
+    color: #555;
+    font-weight: normal;
+    line-height: 1.4;
+}
+
+/* Для экранов до 600px */
+@media (max-width: 600px) {
+    .developer-team {
+        justify-content: center; /* Центрируем блоки на маленьких экранах */
+    }
+
+    .developer {
+        width: 100%; /* Блоки занимают 100% ширины на маленьких экранах */
+    }
+
+    .developer img {
+        max-width: 150px; /* Ограничиваем размер изображений */
+        margin: 0 auto; /* Выравниваем изображения по центру */
+    }
+
+    .developer h3 {
+        font-size: 1.1em; /* Уменьшаем размер шрифта заголовков */
+    }
+
+    .developer p {
+        font-size: 0.9em; /* Уменьшаем размер шрифта описания */
+    }
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <title>Кликер Игра</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+
+
+
+    <div class="container">
+
+        <div class="top-nav">
+            <div class="nav-links">
+                <a href="{{ url_for('shop') }}"><i class="fas fa-store"></i> Магазин</a>
+                <a href="{{ url_for('bonus') }}"><i class="fas fa-store"></i> Бонусы </a>
+                <a href="{{ url_for('leaderboard') }}"><i class="fas fa-trophy"></i> Рейтинг</a>
+                <a href="{{ url_for('developer_team') }}"><i class="fas fa-store"></i> О разработчиках </a>
+            </div>
+        </div>
+        
+        <h1>Пивной Кликер</h1>
+        
+        <!-- Основные очки -->
+        <div class="points-display">
+            <div id="points" class="points-value">Бобуксы: {{ user.points|format_number }}</div>
+            <div id="auto-income" class="auto-income">
+                <i class="fas fa-coins"></i> Автоматически: +{{ user.stored_auto_income|format_number}}/час
+            </div>
+            <div class="click-power">
+                <i class="fas fa-hand-pointer"></i><span id="click-power"> Сила клика: {{ user.click_power }}</span>
+            </div>
+        </div>
+        
+        <!-- Картинка вместо кнопки -->
+        <div class="click-image-container" id="clickImage" 
+            data-click-url="{{ url_for('click') }}"
+            data-skin="{{ user.current_skin }}">
+            <div id="clickPhrase" class="click-phrase"></div>
+            <img src="{{ url_for('static', filename='images/' + user.current_skin) }}" alt="Клик" id="clickImageElement">
+        </div>
+        <!-- Блок улучшений -->
+        <!-- В index.html замените блок улучшений на этот код: -->
+        <div class="upgrades-container">
+            <h2><i class="fas fa-star"></i> Ваши улучшения</h2>
+            
+            {% if user.get_upgrades_data() %}
+                {% for upgrade in user.get_upgrades_data() %}
+                    {% if upgrade.type != 'cosmetic' %}
+                        <div class="upgrade-item">
+                            <img src="{{ url_for('static', filename='images/' + upgrade.image) }}" alt="{{ upgrade.name }}">
+                            <div class="upgrade-info">
+                                <h3>{{ upgrade.name }}</h3>
+                                <p>
+                                    {% if upgrade.type == 'click_power' %}
+                                        +{{ upgrade.value }} к силе клика ({{ upgrade.quantity }} шт.)
+                                    {% elif upgrade.type == 'auto_clicker' %}
+                                        {{ upgrade.quantity }} шт. (+{{ (upgrade.value * upgrade.quantity * 3600) | format_number }}/час)
+                                    {% endif %}
+                                </p>
+                            </div>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            {% else %}
+                <div class="no-upgrades">
+                    <i class="fas fa-store-alt"></i>
+                    <p>У вас пока нет улучшений</p>
+                    <a href="{{ url_for('shop') }}" class="shop-link">Посетите магазин</a>
+                </div>
+            {% endif %}
+        </div>
+                
+    </div>
+
+    <!-- Подключение скрипта -->
+    <script src="{{ url_for('static', filename='js/clicker.js') }}"></script>
+    <script>
+    if (typeof Telegram !== 'undefined' && Telegram.WebApp.initData) {
+        if (!window.location.search.includes('initData=')) {
+            try {
+                const initData = Telegram.WebApp.initData;
+                window.location.href = `/?initData=${encodeURIComponent(initData)}`;
+            } catch (e) {
+                console.error("Ошибка при обработке initData:", e);
+            }
+        }
+    } else {
+        console.log("WebApp не запущен в Telegram или initData отсутствует");
+    }
+</script>
+</body>
+</html>

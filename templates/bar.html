@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бар | Кликер</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='shop.css') }}">
+</head>
+<body>
+    <div id="flash-messages-container" style="position: fixed; top: 20px; right: 20px; z-index: 1000;"></div>
+    <div class="container">
+        <div class="nav-links top-nav">
+            <a href="{{ url_for('index') }}"><i class="fas fa-home"></i> На главную</a>
+            <a href="{{ url_for('shop') }}"><i class="fas fa-crown"></i> Магазин</a>
+        </div>
+        
+        <div class="logo">
+            <i class="fas fa-shopping-cart"></i>
+            <h1>Барное меню</h1>
+        </div>
+        
+        <h2 class="section-title"><i class="fas fa-glass-cheers"></i> Всё, купленное здесь, будет выдано вам на день рождения в качестве дополнительного алкоголя.</h2>
+        <div class="shop-items functional-items">
+            <div class="shop-item" data-item-id="10">
+                <img src="{{ url_for('static', filename='images/beer-can.png') }}" alt="Бутылка пива BUD">
+                <h3>Бутылка пива BUD</h3>
+                <p>Дополнительная бутылка пива BUD на ваш день рождения!</p>
+                <p class="price"><i class="fas fa-coins"></i> <span class="price-value">Загрузка...</span> бобуксов</p>
+                <button class="buy-button">Купить</button>
+            </div>
+
+            <div class="shop-item" data-item-id="18">
+                <img src="{{ url_for('static', filename='images/cola.png') }}" alt="Coca Cola">
+                <h3>0.5 л Coca Cola Zero</h3>
+                <p>Для тех, кто ценит классику. Только Coca Cola Zero!</p>
+                <p class="price"><i class="fas fa-coins"></i> <span class="price-value">Загрузка...</span> бобуксов</p>
+                <button class="buy-button">Купить</button>
+            </div>
+            
+            <div class="shop-item" data-item-id="11">
+                <img src="{{ url_for('static', filename='images/beer.png') }}" alt="Бутылка пива White Phoenix">
+                <h3>Бутылка пива White Phoenix</h3>
+                <p>Это что легендарная бутылка пива White Phoenix из закромов бочки Артема?</p>
+                <p class="price"><i class="fas fa-coins"></i> <span class="price-value">Загрузка...</span> бобуксов</p>
+                <button class="buy-button">Купить</button>
+            </div>
+            
+            <div class="shop-item" data-item-id="12">
+                <img src="{{ url_for('static', filename='images/beer-box.png') }}" alt="Две бутылки Jaguar">
+                <h3>Две бутылки Jaguar</h3>
+                <p>Возьми себе и своей львице на вечерок </p>
+                <p class="price"><i class="fas fa-coins"></i> <span class="price-value">Загрузка...</span> бобуксов</p>
+                <button class="buy-button">Купить</button>
+            </div>
+            
+            <div class="shop-item" data-item-id="13">
+                <img src="{{ url_for('static', filename='images/beer-bottle.png') }}" alt="Ебанная помидорная блевотня">
+                <h3>Ебанная помидорная блевотня</h3>
+                <p>Увлекательное сочетание чилийских помидоров и бычка от Максима Красного</p>
+                <p class="price"><i class="fas fa-coins"></i> <span class="price-value">Загрузка...</span> бобуксов</p>
+                <button class="buy-button">Купить</button>
+            </div>
+            
+            <div class="shop-item" data-item-id="14">
+                <img src="{{ url_for('static', filename='images/pint-of-beer.png') }}" alt="Крафтовая Иппа">
+                <h3>Крафтовая Иппа</h3>
+                <p>Паша, ты в состоянии купить себе это сам, не разоряй разработчика, не покупай!</p>
+                <p class="price"><i class="fas fa-coins"></i> <span class="price-value">Загрузка...</span> бобуксов</p>
+                <button class="buy-button">Купить</button>
+            </div>
+            
+            <div class="shop-item" data-item-id="15">
+                <img src="{{ url_for('static', filename='images/beer_sod.png') }}" alt="Это что Соджу? Соджа?">
+                <h3>Это что Соджу? Соджа?</h3>
+                <p>Фанаты K-pop копим на одну бутылочку из КБ!</p>
+                <p class="price"><i class="fas fa-coins"></i> <span class="price-value">Загрузка...</span> бобуксов</p>
+                <button class="buy-button">Купить</button>
+            </div>
+
+            <div class="shop-item" data-item-id="16">
+                <img src="{{ url_for('static', filename='images/wine-bottle.png') }}" alt="Бутылка изумительного вина">
+                <h3>Бутылка изумительного вина</h3>
+                <p>Заюш, а давно 2к17 закончился, а? </p>
+                <p class="price"><i class="fas fa-coins"></i> <span class="price-value">Загрузка...</span> бобуксов</p>
+                <button class="buy-button">Купить</button>
+            </div>
+
+            <div class="shop-item" data-item-id="17">
+                <img src="{{ url_for('static', filename='images/popsicle.png') }}" alt="Эскимоска">
+                <h3>Эскимоска</h3>
+                <p>Легендарная эскимоска. То самое или нет? Решайте сами!</p>
+                <p class="price"><i class="fas fa-coins"></i> <span class="price-value">Загрузка...</span> бобуксов</p>
+                <button class="buy-button">Купить</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/shop_bar_premiun.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Магазин | Кликер</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='shop.css') }}">
+</head>
+<body>
+    <div id="flash-messages-container" style="position: fixed; top: 20px; right: 20px; z-index: 1000;"></div>
+    <div class="container">
+        <div class="nav-links top-nav">
+            <a href="{{ url_for('index') }}"><i class="fas fa-home"></i> На главную</a>
+            <a href="{{ url_for('shop') }}"><i class="fas fa-crown"></i> Магазин</a>
+        </div>
+        
+        <div class="logo">
+            <i class="fas fa-shopping-cart"></i>
+            <h1>Премиум меню</h1>
+        </div>
+        
+        
+        <h2 class="section-title"><i class="fas fa-star"></i> Мы искренне верим, что все купленное тут сбудится</h2>
+        <div class="shop-items functional-items">
+            <!-- Функциональные предметы (6 штук) -->
+
+            <div class="shop-item" data-item-id="20">
+                <img src="{{ url_for('static', filename='images/dance.png') }}" alt="Матвей тусует с нами на +1 минуту дольше">
+                <h3>Матвей тусует с нами на +1 минуту дольше </h3>
+                <p>Анжелика, отпусти Матвея ещё на минуту! Коллективная покупка, срочно!</p>
+                <p class="price"><i class="fas fa-coins"></i> <span class="price-value">Загрузка...</span> бобуксов</p>
+                <button class="buy-button">Купить</button>
+            </div>
+
+            <div class="shop-item" data-item-id="21">
+                <img src="{{ url_for('static', filename='images/shorts.png') }}" alt="Легендарные трусы TOMMY HILFIGER">
+                <h3>Легендарные трусы TOMMY HILFIGER</h3>
+                <p>Редкий коллекционный экземпляр. Цена растёт с каждой покупкой</p>
+                <p class="price"><i class="fas fa-coins"></i> <span class="price-value">Загрузка...</span> бобуксов</p>
+                <button class="buy-button">Купить</button>
+            </div>
+            
+            <div class="shop-item" data-item-id="22">
+                <img src="{{ url_for('static', filename='images/cryptocurrency.png') }}" alt="Крипто токен EVIL ROBOTS">
+                <h3>Крипто токен EVIL ROBOTS</h3>
+                <p>Мы обязуемся отдать вам часть прибыли c IPO нашего токена</p>
+                <p class="price"><i class="fas fa-coins"></i> <span class="price-value">Загрузка...</span> бобуксов</p>
+                <button class="buy-button">Купить</button>
+            </div>
+            
+            <div class="shop-item" data-item-id="23">
+                <img src="{{ url_for('static', filename='images/cinema-screen.png') }}" alt="Приглашение на съемки">
+                <h3>Приглашение на съемки</h3>
+                <p>Ты давно мечтал узнать, что будет в "Похождениях Джесики" и сняться в второй части? Тогда тебе к нам! </p>
+                <p class="price"><i class="fas fa-coins"></i> <span class="price-value">Загрузка...</span> бобуксов</p>
+                <button class="buy-button">Купить</button>
+            </div>
+        
+            
+            <div class="shop-item" data-item-id="24">
+                <img src="{{ url_for('static', filename='images/meat.png') }}" alt="Отнять один кусок шашлыка у Димы">
+                <h3>Отнять один кусок шашлыка у Димы</h3>
+                <p>Дима, спасибо за шашлык! Но один кусочек — наш. Извини!</p>
+                <p class="price"><i class="fas fa-coins"></i> <span class="price-value">Загрузка...</span> бобуксов</p>
+                <button class="buy-button">Купить</button>
+            </div>
+            
+            <div class="shop-item" data-item-id="25">
+                <img src="{{ url_for('static', filename='images/travel.png') }}" alt="Депортация Самата из РФ">
+                <h3>Депортация Самата из РФ</h3>
+                <p>Он не сможет прийти на день рождение, если его депортируют</p>
+                <p class="price"><i class="fas fa-coins"></i> <span class="price-value">Загрузка...</span> бобуксов</p>
+                <button class="buy-button">Купить</button>
+            </div>
+
+            
+            <div class="shop-item" data-item-id="26">
+                <img src="{{ url_for('static', filename='images/sign.png') }}" alt="Место для вашей рекламы!">
+                <h3><i class="fas fa-paw"></i> Место для вашей рекламы! </h3>
+                <p>Место для вашей креативной карточки! Всего 100 ₽ — и ваша шутка внутри игры!</p>
+                <p class="price"><i class="fas fa-coins"></i> <span class="price-value">Загрузка...</span> бобуксов</p>
+                <button class="buy-button">Купить</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/shop_bar_premiun.js') }}"></script>
+</body>
+</html>

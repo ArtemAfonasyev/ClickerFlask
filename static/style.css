@@ -1,0 +1,780 @@
+body {
+    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', 
+                    'Helvetica Neue', Arial, sans-serif;
+    background-color: #f0f8ff;
+    text-align: center;
+    padding: 20px;
+    background-image: radial-gradient(circle, #e6f7ff, #cceeff);
+    min-height: 100vh;
+}
+
+.container {
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    width: 350px;
+    margin: auto;
+    position: relative;
+    overflow: hidden;
+}
+
+h1 {
+    color: #ff6b6b;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.points-display {
+    font-size: 18px;
+    color: #5f27cd;
+    margin: 10px 0;
+    font-weight: bold;
+}
+
+.auto-income {
+    font-size: 16px;
+    color: #555;
+}
+
+.click-button {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background-color: #ff9ff3;
+    border: none;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 8px 0 #f368e0, 0 15px 20px rgba(0, 0, 0, 0.2);
+    transition: transform 0.1s, box-shadow 0.1s;
+    position: relative;
+    overflow: hidden;
+    margin: 20px auto;
+}
+
+.click-button:hover {
+    background-color: #f368e0;
+}
+
+.click-button:active {
+    transform: translateY(5px);
+    box-shadow: 0 3px 0 #f368e0, 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+.crumb {
+    position: absolute;
+    background-color: #fff;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0.8;
+    animation: crumble 1s forwards;
+}
+
+@keyframes crumble {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translate(var(--tx), var(--ty)) scale(0);
+        opacity: 0;
+    }
+}
+
+.upgrade-item {
+    display: flex;
+    align-items: center;
+    margin: 15px 0;
+    border: 1px solid #ddd;
+    padding: 10px;
+    border-radius: 10px;
+    background-color: #f9f9f9;
+}
+
+.upgrade-item img {
+    width: 50px;
+    height: 50px;
+    margin-right: 15px;
+}
+
+.upgrade-info h3 {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.upgrade-info p {
+    font-size: 14px;
+    color: #555;
+}
+
+.no-upgrades {
+    margin-top: 20px;
+    color: #888;
+}
+
+
+.click-image-container {
+    display: inline-block;
+    cursor: pointer;
+    position: relative; /* Это важно для позиционирования крошек */
+    margin: 20px auto;
+    transition: transform 0.1s;
+}
+
+/* Убедитесь, что это правило идет после .click-image-container */
+.crumb {
+    position: absolute;
+    background-color: #fff;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0.8;
+    animation: crumble 1s forwards;
+    top: 50%; /* Начинаем анимацию из центра */
+    left: 50%; /* Начинаем анимацию из центра */
+}
+
+.click-image-container img {
+    width: 250px;
+    height: 250px;
+    border-radius: 10px;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.click-image-container:active img {
+    transform: scale(0.90); /* уменьшение размера при нажатии */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); /* эффект тени при нажатии */
+}
+
+.crumb {
+    position: absolute;
+    background-color: #fff;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0.8;
+    animation: crumble 1s forwards;
+}
+
+@keyframes crumble {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translate(var(--tx), var(--ty)) scale(0);
+        opacity: 0;
+    }
+}
+
+
+/* Стили для разделов магазина */
+.section-title {
+    color: #5f27cd;
+    margin: 30px 0 15px 0;
+    text-align: left;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #e0d0ff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Анимация покупки */
+.purchase-animation {
+    animation: purchasePulse 0.5s ease-in-out;
+    position: relative;
+}
+
+.purchase-animation::after {
+    content: '✓';
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background-color: #4CAF50;
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    z-index: 10;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+@keyframes purchasePulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Косметические предметы */
+.cosmetic-items .shop-item {
+    background-color: #f9f9ff;
+    border: 1px solid #e6e6ff;
+}
+
+.cosmetic-items .shop-item:hover {
+    border-color: #d0d0ff;
+}
+
+.cosmetic-items .price {
+    color: #9c27b0 !important;
+}
+
+.cosmetic-items .buy-button {
+    background: linear-gradient(135deg, #9c27b0, #673ab7);
+    box-shadow: 0 4px 0 #673ab7;
+}
+
+.cosmetic-items .buy-button:hover {
+    background: linear-gradient(135deg, #8e24aa, #5e35b1);
+    box-shadow: 0 6px 0 #673ab7;
+}
+
+.cosmetic-items .buy-button:active {
+    box-shadow: 0 2px 0 #673ab7;
+}
+
+/* Индикаторы в реальном времени */
+.points-value, .auto-income, .click-power {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin: 5px 0;
+}
+
+.points-value {
+    font-size: 1.3rem;
+    color: #5f27cd;
+}
+
+
+
+.upgrades-container {
+    margin-top: 30px;
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 0 10px; /* Добавим отступы с обеих сторон */
+}
+
+.upgrades-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.upgrades-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.upgrades-container::-webkit-scrollbar-thumb {
+    background: #c4a8ff;
+    border-radius: 3px;
+}
+
+.upgrades-container::-webkit-scrollbar-thumb:hover {
+    background: #a68ed8;
+}
+
+.upgrade-item {
+    display: flex;
+    align-items: center;
+    margin: 15px 0;
+    border: 1px solid #ddd;
+    padding: 12px;
+    border-radius: 10px;
+    background-color: #f9f9f9;
+    transition: transform 0.2s;
+}
+
+.upgrade-item:hover {
+    transform: translateX(5px);
+    border-color: #c4a8ff;
+}
+
+.upgrade-item img {
+    width: 50px;
+    height: 50px;
+    margin-right: 15px;
+    object-fit: contain;
+}
+
+.upgrade-info h3 {
+    font-size: 18px;
+    margin-bottom: 5px;
+    color: #5f27cd;
+}
+
+.upgrade-info p {
+    font-size: 14px;
+    color: #555;
+}
+
+.no-upgrades {
+    margin-top: 20px;
+    color: #888;
+    text-align: center;
+    padding: 20px;
+    background-color: #f0f0f0;
+    border-radius: 10px;
+}
+
+.no-upgrades i {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: #a68ed8;
+}
+
+.shop-link {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 15px;
+    background-color: #5f27cd;
+    color: white;
+    border-radius: 20px;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+.shop-link:hover {
+    background-color: #4a1fa3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(95, 39, 205, 0.2);
+}
+
+/* Новые стили для верхней навигации */
+.top-nav {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.nav-links {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+    max-width: 350px;
+    justify-content: space-between;
+    margin-top: 0;
+}
+
+.nav-links a {
+    color: #5f27cd;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px 15px;
+    border-radius: 25px;
+    transition: all 0.3s;
+    background-color: #f0e6ff;
+    border: 2px solid #d9c7ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 100px;
+}
+
+.nav-links a:hover {
+    background-color: #5f27cd;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 10px rgba(95, 39, 205, 0.3);
+}
+
+.nav-links a i {
+    font-size: 1rem;
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 600px) {
+    .nav-links {
+        flex-direction: column;
+        gap: 10px;
+        max-width: 100%;
+    }
+    
+    .nav-links a {
+        width: 100%;
+        padding: 12px;
+    }
+}
+
+
+
+
+/* Обновленные стили для верхней навигации с уменьшенными кнопками */
+.top-nav {
+    margin-bottom: 15px; /* Уменьшил отступ */
+}
+
+.nav-links {
+    display: flex;
+    gap: 12px; /* Уменьшил промежуток между кнопками */
+    width: 100%;
+    max-width: 320px; /* Слегка уменьшил максимальную ширину */
+    justify-content: space-between;
+}
+
+.nav-links a {
+    color: #5f27cd;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 12px; /* Уменьшил padding (было 10px 15px) */
+    border-radius: 20px; /* Слегка уменьшил скругление */
+    transition: all 0.3s;
+    background-color: #f0e6ff;
+    border: 1px solid #d9c7ff; /* Уменьшил толщину границы */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px; /* Уменьшил промежуток между иконкой и текстом */
+    flex: 1;
+    min-width: 80px; /* Уменьшил минимальную ширину (было 100px) */
+    font-size: 0.9rem; /* Уменьшил размер шрифта */
+}
+
+.nav-links a:hover {
+    background-color: #5f27cd;
+    color: white;
+    transform: translateY(-2px); /* Уменьшил эффект поднятия */
+    box-shadow: 0 3px 8px rgba(95, 39, 205, 0.3); /* Уменьшил тень */
+}
+
+.nav-links a i {
+    font-size: 0.9rem; /* Уменьшил размер иконок */
+}
+
+/* В медиа-запросе для мобильных */
+@media screen and (max-width: 600px) {
+    .upgrades-container {
+        padding: 0 15px; /* Увеличим отступы на маленьких экранах */
+        margin-left: -10px; /* Компенсируем отступ контейнера */
+        margin-right: -10px;
+        width: calc(100% + 20px); /* Расширяем блок за пределы контейнера */
+    }
+    
+    .upgrade-item {
+        margin: 15px 0;
+        padding: 12px; /* Единые отступы для элементов */
+    }
+    
+    /* Обновим отступы основного контейнера */
+    .container {
+        padding: 15px 10px;
+        width: 100%;
+        max-width: 350px;
+    }
+}
+
+/* Устанавливаем box-sizing для всех элементов */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Ограничиваем ширину кнопок */
+.buy-button {
+  max-width: 100%;
+  width: auto;
+  padding: 10px 20px;
+}
+
+
+
+* {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  
+
+.container {
+padding: 20px;
+}
+
+
+* {
+    box-sizing: border-box;
+  }
+
+  
+.shop-item {
+padding: 12px;
+    font-size: 0.9rem;
+  }
+
+.shop-item img {
+    width: 60px;
+    height: 60px;
+}
+
+
+.car-part {
+    position: absolute;
+    pointer-events: none;
+    animation: partFly 1s ease-out forwards;
+    opacity: 0.8;
+    transform-origin: center center; /* Центр вращения */
+    left: 50%; /* Центрирование относительно родителя */
+    top: 50%;
+    margin-left: -10px; /* Половина ширины по умолчанию */
+    margin-top: -10px; /* Половина высоты по умолчанию */
+}
+
+@keyframes partFly {
+    0% {
+        transform: 
+            translate(-50%, -50%) /* Компенсация позиционирования */
+            rotate(0);
+        opacity: 1;
+    }
+    100% {
+        transform: 
+            translate(
+                calc(-50% + var(--tx, 0)), 
+                calc(-50% + var(--ty, 0))
+            )
+            rotate(var(--rotate, 0));
+        opacity: 0;
+    }
+}
+
+.click-image-container {
+    position: relative; /* Для корректного позиционирования деталей */
+    display: inline-block; /* Чтобы контейнер был по размеру картинки */
+}
+
+
+.click-phrase {
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.3s;
+    z-index: 10;
+}
+
+.click-phrase.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-10px);
+    animation: phraseFade 2s forwards;
+}
+
+@keyframes phraseFade {
+    0% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(-10px);
+    }
+    80% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(-20px);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-30px);
+    }
+}
+
+
+
+/* Leaderboard Styles */
+/* Updated Leaderboard Styles */
+.leaderboard-container {
+    margin-top: 20px;
+    background: white;
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.leaderboard-header {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    font-weight: bold;
+    color: #5f27cd;
+    border-bottom: 2px solid #eee;
+    margin-bottom: 10px;
+    padding: 15px 20px; /* Синхронизируем горизонтальные отступы с заголовком */
+    gap: 35px; /* Аналогичный отступ между колонками */
+    text-align: center; /* Единое выравнивание текста */
+}
+
+.leaderboard-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    margin: 20px 0;
+    border-radius: 10px;
+    background: #f8f5ff;
+    transition: transform 0.2s;
+    padding: 20px 20px; /* Синхронизируем горизонтальные отступы с заголовком */
+    gap: 5px; /* Аналогичный отступ между колонками */
+    text-align: left; /* Единое выравнивание текста */
+}
+.leaderboard-row:hover {
+    transform: translateX(5px);
+    background: #f0ebff;
+}
+
+.leaderboard-row.top-1 {
+    background: linear-gradient(90deg, #fff3e0 0%, #ffe0b2 100%);
+    border: 2px solid #ffb74d;
+}
+
+.leaderboard-row.top-2 {
+    background: linear-gradient(90deg, #f5f5f5 0%, #eeeeee 100%);
+    border: 2px solid #bdbdbd;
+}
+
+.leaderboard-row.top-3 {
+    background: linear-gradient(90deg, #ffebee 0%, #ffcdd2 100%);
+    border: 2px solid #e57373;
+}
+
+
+
+.user-info {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  width: 70px; /* Adjust according to your needs */
+}
+.rank {
+    font-weight: bold;
+    color: #5f27cd;
+    width: 40px;
+    text-align: center;
+}
+
+.points, .upgrades, .purchases {
+    font-weight: bold;
+    color: #444;
+}
+
+/* Ensuring the columns adjust properly on smaller screens */
+@media (max-width: 480px) {
+    .leaderboard-header, .leaderboard-row {
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+        gap: 20px;
+    }
+
+    .points, .upgrades, .purchases {
+        font-size: 0.9rem;
+    }
+
+    .user-info {
+        font-size: 0.9rem;
+    }
+}
+
+
+.top-donators {
+            margin-bottom: 30px;
+            text-align: center;
+}
+
+.top-donators h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.donators-grid {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.donator-card {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    width: 150px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+    text-align: center;
+}
+
+.donator-card:hover {
+    transform: translateY(-5px);
+}
+
+.donator-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 10px;
+    border: 3px solid;
+}
+
+.donator-name {
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.donator-amount {
+    color: #28a745;
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+/* Стили для мест */
+.first-place .donator-avatar {
+    border-color: gold;
+    box-shadow: 0 0 10px gold;
+}
+
+.second-place .donator-avatar {
+    border-color: silver;
+    box-shadow: 0 0 10px silver;
+}
+
+.third-place .donator-avatar {
+    border-color: #cd7f32; /* бронза */
+    box-shadow: 0 0 10px #cd7f32;
+}
+
+.place-badge {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+}
+
+.first-place .place-badge {
+    background: gold;
+}
+
+.second-place .place-badge {
+    background: silver;
+}
+
+.third-place .place-badge {
+    background: #cd7f32;
+}
+
+.avatar-container {
+    position: relative;
+    display: inline-block;
+}

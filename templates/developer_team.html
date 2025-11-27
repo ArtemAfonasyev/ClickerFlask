@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О разработчиках</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='shop.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="flash-messages-container" style="position: fixed; top: 20px; right: 20px; z-index: 1000;"></div>
+    <div class="container">
+        <div class="nav-links top-nav">
+            <a href="{{ url_for('index') }}"><i class="fas fa-home"></i> На главную</a>
+            <a href="{{ url_for('shop') }}"><i class="fas fa-crown"></i> Магазин</a>
+        </div>
+        
+        <div class="logo">
+            <i class="fas fa-users"></i>
+            <h1>О разработчиках</h1>
+        </div>
+        
+        <h2 class="section-title"><i class="fas fa-info-circle"></i> Познакомьтесь с нашей командой!</h2>
+        
+        <div class="developer-team">
+            <div class="developer">
+                <img src="{{ url_for('static', filename='images/artem_dev.png') }}" alt="Разработчик 1">
+                <h3>CEO "Хеппи Пездей Пивной Кликер" - Артемка</h3>
+                <p>Спустил пенсию бабушки на разработку кликера, вчера мыл посуду</p>
+            </div>
+
+            <div class="developer">
+                <img src="{{ url_for('static', filename='images/ks_dev.png') }}" alt="Разработчик 2">
+                <h3>СММ специалист - Ксюшка</h3>
+                <p>Пишет все наши посты в Telegram канале, нам нравится!</p>
+            </div>
+
+            <div class="developer">
+                <img src="{{ url_for('static', filename='images/alex_dev.png') }}" alt="Разработчик 3">
+                <h3>Советник СЕО "Хеппи Пездей Пивной Кликер" - Александр Олегович</h3>
+                <p>ААААААА ДЕНЬГИ ДЕНЬГИ БИЗНЕС БИЗНЕС АААААААА</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/shop_skin.js') }}"></script>
+</body>
+</html>

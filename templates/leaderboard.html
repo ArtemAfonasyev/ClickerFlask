@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <title>Рейтинг игроков</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="top-nav">
+            <div class="nav-links">
+                <a href="{{ url_for('index') }}"><i class="fas fa-home"></i> Главная</a>
+                <a href="{{ url_for('shop') }}"><i class="fas fa-store"></i> Магазин</a>
+            </div>
+        </div>
+        
+       <div class="top-donators">
+            <h2><i class="fas fa-crown" style="color: gold;"></i> Топ донатеры</h2>
+            
+            <div class="donators-grid">
+                <!-- Первое место -->
+                <div class="donator-card first-place">
+                    <div class="avatar-container">
+                        <img src="static\images\masha_donut.png" alt="Геннадий" class="donator-avatar">
+                        <div class="place-badge">1</div>
+                    </div>
+                    <div class="donator-name">Самат, уезжай из России</div>
+                    <div class="donator-amount">100 ₽</div>
+                </div>
+                
+                <!-- Второе место -->
+                <div class="donator-card second-place">
+                    <div class="avatar-container">
+                        <img src="static\images\galya.png" alt="Александр" class="donator-avatar">
+                        <div class="place-badge">2</div>
+                    </div>
+                    <div class="donator-name">Галька</div>
+                    <div class="donator-amount">70 ₽</div>
+                </div>
+                
+                <!-- Третье место -->
+                <div class="donator-card third-place">
+                    <div class="avatar-container">
+                        <img src="static\images\rsusha_donut.png" alt="Михаил" class="donator-avatar">
+                        <div class="place-badge">3</div>
+                    </div>
+                    <div class="donator-name">Кишка</div>
+                    <div class="donator-amount">50 ₽</div>
+                </div>
+            </div>
+        </div>
+        
+        <h1><i class="fas fa-trophy"></i> Рейтинг игроков</h1>
+        
+        <div class="leaderboard-container">
+            <div class="leaderboard-header">
+                <div>Игрок</div>
+                <div>Бобуксы</div>
+                <div>Доход/час</div>
+            </div>
+            
+            {% for user in users %}
+            <div class="leaderboard-row {% if loop.index <= 3 %}top-{{ loop.index }}{% endif %}">
+                <div class="user-info">
+                    {{ user.username }}
+                </div>
+                <div class="points">{{ user.points|format_number }}</div>
+                <div class="upgrades">{{ user.stored_auto_income|format_number }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

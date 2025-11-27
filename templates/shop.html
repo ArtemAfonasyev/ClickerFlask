@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Магазин | Кликер</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='shop.css') }}">
+</head>
+<body>
+    <div id="flash-messages-container" style="position: fixed; top: 20px; right: 20px; z-index: 1000;"></div>
+    <div class="container">
+        <div class="nav-links top-nav">
+            <a href="{{ url_for('index') }}"><i class="fas fa-home"></i> На главную</a>
+            <a href="{{ url_for('bar') }}"><i class="fas fa-glass-cheers"></i> Бар</a>
+            <a href="{{ url_for('premium') }}"><i class="fas fa-crown"></i> Премиум-магазин</a>
+            <a href="{{ url_for('skin') }}"><i class="fas fa-palette"></i> Скины</a>
+        </div>
+        
+        <div class="logo">
+            <i class="fas fa-store-alt"></i>
+            <h1>Магазин улучшений</h1>
+        </div>
+        
+        <div class="points-display">
+            <div class="points-value"><i class="fas fa-star"></i><span id="points"> Бобуксы: {{ user.points }}</span></div>
+            <div class="auto-income">
+                    <i class="fas fa-sync-alt"></i><span id="auto-income"> Автоматически: +{{ user.stored_auto_income|format_number }}/час</span>
+            </div>
+            <div class="click-power">
+                <i class="fas fa-hand-pointer"></i><span id="click-power"> Сила клика: {{ user.click_power }}</span>
+            </div>
+        </div>
+        
+        <h2 class="section-title"><i class="fas fa-bolt"></i> Автоматические улучшения</h2>
+        <div class="shop-items functional-items">
+            <div class="shop-item" data-item-id="1">
+                <img src="{{ url_for('static', filename='images/sofa.svg') }}" alt="Микро Софа">
+                <h3><i class="fas fa-mouse"></i> Микро Софа</h3>
+                <p>Автоматически кликает 1 раз в секунду</p>
+                <p class="price"><i class="fas fa-coins"></i> <span class="price-value">Загрузка...</span> бобуксов</p>
+                <button class="buy-button"><i class="fas fa-cart-plus"></i> Купить</button>
+            </div>
+            
+            <div class="shop-item" data-item-id="2">
+                <img src="{{ url_for('static', filename='images/turbo-clicker.png') }}" alt="Омега-Кликер">
+                <h3><i class="fas fa-tachometer-alt-fast"></i> Омега-Кликер</h3>
+                <p>Автоматически кликает 3 раза в секунду</p>
+                <p class="price"><i class="fas fa-money-bill-wave"></i> <span class="price-value">Загрузка...</span> бобуксов</p>
+                <button class="buy-button"><i class="fas fa-cart-plus"></i> Купить</button>
+            </div>
+            
+            <div class="shop-item" data-item-id="3">
+                <img src="{{ url_for('static', filename='images/auto-clicker.png') }}" alt="Быстрорук">
+                <h3><i class="fas fa-running"></i> Быстрорук</h3>
+                <p>Автоматически кликает 5 раз в секунду</p>
+                <p class="price"><i class="fas fa-coins"></i> <span class="price-value">Загрузка...</span> бобуксов</p>
+                <button class="buy-button"><i class="fas fa-cart-plus"></i> Купить</button>
+            </div>
+            
+            <div class="shop-item" data-item-id="4">
+                <img src="{{ url_for('static', filename='images/super-power.png') }}" alt="Турбо-Пушка">
+                <h3><i class="fas fa-space-shuttle"></i> Турбо-Пушка</h3>
+                <p>Автоматически кликает 10 раз в секунду</p>
+                <p class="price"><i class="fas fa-gem"></i> <span class="price-value">Загрузка...</span> бобуксов</p>
+                <button class="buy-button"><i class="fas fa-cart-plus"></i> Купить</button>
+            </div>
+            
+            <div class="shop-item" data-item-id="5">
+                <img src="{{ url_for('static', filename='images/jonny.svg') }}" alt="Гига-Джонни">
+                <h3><i class="fas fa-robot"></i> Гига-Джонни</h3>
+                <p>Автоматически кликает 50 раз в секунду</p>
+                <p class="price"><i class="fas fa-diamond"></i> <span class="price-value">Загрузка...</span> бобуксов</p>
+                <button class="buy-button"><i class="fas fa-cart-plus"></i> Купить</button>
+            </div>
+
+            <div class="shop-item" data-item-id="9">
+                <img src="{{ url_for('static', filename='images/tosha.svg') }}" alt="Просто Анатолий Рыжекович">
+                <h3>Просто Анатолий Рыжекович</h3>
+                <p>Автоматически рыжится 75 раз в секунду</p>
+                <p class="price"><i class="fas fa-diamond"></i> <span class="price-value">Загрузка...</span> бобуксов</p>
+                <button class="buy-button"><i class="fas fa-cart-plus"></i> Купить</button>
+            </div>
+
+            <div class="shop-item" data-item-id="6">
+                <img src="{{ url_for('static', filename='images/power-up.png') }}" alt="Квантовый Тык">
+                <h3><i class="fas fa-atom"></i> Квантовый Тык</h3>
+                <p>Автоматически кликает 125 раз в секунду</p>
+                <p class="price"><i class="fas fa-coins"></i> <span class="price-value">Загрузка...</span> бобуксов</p>
+                <button class="buy-button"><i class="fas fa-cart-plus"></i> Купить</button>
+            </div>
+
+            <div class="shop-item" data-item-id="7">
+                <img src="{{ url_for('static', filename='images/marsel.svg') }}" alt="Имбовый Марсель-3000">
+                <h3><i class="fas fa-dragon"></i> Имбовый Марсель-3000</h3>
+                <p>Легендарный кликер с мощью 700 кликов/сек — разрушите любые рекорды!</p>
+                <p class="price"><i class="fas fa-crown"></i> <span class="price-value">Загрузка...</span> бобуксов</p>
+                <button class="buy-button"><i class="fas fa-cart-plus"></i> Купить</button>
+            </div>
+
+            <div class="shop-item" data-item-id="8">
+                <img src="{{ url_for('static', filename='images/sign.png') }}" alt="Место для вашего питомца!">
+                <h3>Место для вашего питомца!</h3>
+                <p>Место для вашего котика/собачки/хомячка! Всего 100 ₽ — и ваш питомец станет звёздой кликера!</p>
+                <p class="price"><i class="fas fa-paw"></i> <span class="price-value">Загрузка...</span> бобуксов</p>
+                <button class="buy-button"><i class="fas fa-cart-plus"></i> Купить</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/shop.js') }}"></script>
+</body>
+</html>

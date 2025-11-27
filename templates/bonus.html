@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Магазин | Кликер</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='shop.css') }}">
+</head>
+<body>
+    <div id="flash-messages-container" style="position: fixed; top: 20px; right: 20px; z-index: 1000;"></div>
+    <div class="container">
+        <div class="nav-links top-nav">
+            <a href="{{ url_for('index') }}"><i class="fas fa-home"></i> На главную</a>
+            <a href="{{ url_for('shop') }}"><i class="fas fa-crown"></i> Магазин</a>
+        </div>
+        
+        <div class="logo">
+            <i class="fas fa-shopping-cart"></i>
+            <h1>Бонусы!</h1>
+        </div>
+        
+        <h2 class="section-title"><i class="fas fa-robot"></i> А кто не любит бонусы? </h2>
+                
+        <div class="shop-items functional-items">
+            <div class="shop-item" data-item-id="40" data-item-type="bonus">
+                <img src="{{ url_for('static', filename='images/telegram.png') }}" alt="Подпишись на разработчика!">
+                <h3><i class="fas fa-user-alt"></i> Подпишись на разработчика!</h3>
+                <p>Подпишись на разработчика и получи 50к</p>
+                <p class="price"><i class="fas fa-coins"></i> <span class="price-value">Загрузка...</span> бобуксов</p>
+                <!-- <button class="buy-button" id="buy-legendary">Купить</button> -->
+                <button class="buy-button" id="buy-legendary" onclick="window.location.href='https://t.me/tvorogeveryday'">Купить</button> 
+            </div>
+
+            <div class="shop-item" data-item-id="41" data-item-type="bonus">
+                <img src="{{ url_for('static', filename='images/telegram.png') }}" alt="Подпишись на Ксюшку!">
+                <h3><i class="fas fa-user-alt"></i> Подпишись на Ксюшку!</h3>
+                <p>Подпишись на Ксюшку и получи 50к</p>
+                <p class="price"><i class="fas fa-coins"></i> <span class="price-value">Загрузка...</span> бобуксов</p>
+                <!-- <button class="buy-button" id="buy-legendary">Купить</button> -->
+                <button class="buy-button" id="buy-legendary" onclick="window.location.href='https://t.me/+uqiKAR83LeQ4MWRi'">Купить</button> 
+            </div>
+
+        </div>
+
+        <p id="bonusStatus"></p>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/bonus.js') }}"></script>
+</body>
+</html>

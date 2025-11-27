@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Магазин | Кликер</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='shop.css') }}">
+</head>
+<body>
+    <div id="flash-messages-container" style="position: fixed; top: 20px; right: 20px; z-index: 1000;"></div>
+    <div class="container">
+        <div class="nav-links top-nav">
+            <a href="{{ url_for('index') }}"><i class="fas fa-home"></i> На главную</a>
+            <a href="{{ url_for('shop') }}"><i class="fas fa-crown"></i> Магазин</a>
+        </div>
+        
+        <div class="logo">
+            <i class="fas fa-shopping-cart"></i>
+            <h1>Магазин скинов</h1>
+        </div>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <ul class="flashes">
+                    {% for category, message in messages %}
+                        <li class="{{ category }}">{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+        
+        <h2 class="section-title"><i class="fas fa-robot"></i> Здесь вы сможете купить скины для вашего кликера</h2>
+                
+        <div class="shop-items functional-items">
+
+            <div class="shop-item" data-item-id="33" data-item-type="cosmetic">
+                <img src="{{ url_for('static', filename='images/samat.png') }}" alt="Самат допизделся">
+                <h3>Самат допизделся</h3>
+                <p>Самат оскорбил разработчика, и я решил тоже его оскорбить!</p>
+                <p>+ 10 бобуксов за клик и +1000 aura за оскорбление Самата в личке</p>
+                <p class="price"><i class="fas fa-coins"></i> <span class="price-value">Загрузка...</span></p>
+                <button class="buy-button"><i class="fas fa-cart-plus"></i> Купить</button>
+            </div>
+
+            <div class="shop-item" data-item-id="32" data-item-type="cosmetic">
+                <img src="{{ url_for('static', filename='images/car_alex.png') }}" alt="А это точно заводится?">
+                <h3>А это точно заводится?</h3>
+                <p>С каждым кликом из машины Санька вылетает деталь - как и в жизни.</p>
+                <p>- 100 бобуксов за клик, все пойдет в фонд починки ласточки</p>
+                <p class="price"><i class="fas fa-coins"></i> <span class="price-value">Загрузка...</span></p>
+                <button class="buy-button"><i class="fas fa-cart-plus"></i> Купить</button>
+            </div>
+
+            <div class="shop-item" data-item-id="30" data-item-type="cosmetic">
+                <img src="{{ url_for('static', filename='images/anton_new.svg') }}" alt="Легендарный Лысик">
+                <h3>Легендарный Лысик</h3>
+                <p>С каждым кликом Антон возвращается из армии на 1 минуту раньше!</p>
+                <p>+ 100 бобуксов за клик</p>
+                <p class="price"><i class="fas fa-coins"></i> <span class="price-value">Загрузка...</span></p>
+                <button class="buy-button"><i class="fas fa-cart-plus"></i> Купить</button>
+            </div>
+
+            <div class="shop-item" data-item-id="35" data-item-type="cosmetic">
+                <img src="{{ url_for('static', filename='images/yosy.png') }}" alt="Ёся на каждый день!">
+                <h3>Ёся на каждый день!</h3>
+                <p>Да да деньги.</p>
+                <p>+ 1К бобуксов за клик с шансом 2% процента выпадает редкий скин Ёси.</p>
+                <p class="price"><i class="fas fa-coins"></i> <span class="price-value">Загрузка...</span></p>
+                <button class="buy-button"><i class="fas fa-cart-plus"></i> Купить</button>
+            </div>
+
+            <div class="shop-item" data-item-id="36" data-item-type="cosmetic">
+                <img src="{{ url_for('static', filename='images/maxbet.png') }}" alt="Макс Максбетов">
+                <h3>Макс Максбетов</h3>
+                <p>Я забрал всю пенсию у бабушки на разработку, этого кликера.</p>
+                <p>+ 10К бобуксов за клик с шансом 10% выпадают волосы с головы</p>
+                <p class="price"><i class="fas fa-coins"></i> <span class="price-value">Загрузка...</span></p>
+                <button class="buy-button"><i class="fas fa-cart-plus"></i> Купить</button>
+            </div>
+
+            <div class="shop-item" data-item-id="34" data-item-type="cosmetic">
+                <img src="{{ url_for('static', filename='images/alex_skin.png') }}" alt="Ало бизнес!">
+                <h3>Ало бизнес!</h3>
+                <p>Да да деньги.</p>
+                <p>+ 100К бобуксов за клик с шансом 10%, в противном случае деньги забираю, честно, хз сколько, подумаю.</p>
+                <p class="price"><i class="fas fa-coins"></i> <span class="price-value">Загрузка...</span></p>
+                <button class="buy-button"><i class="fas fa-cart-plus"></i> Купить</button>
+            </div>
+
+            <div class="shop-item" data-item-id="31">
+                <img src="{{ url_for('static', filename='images/sign.png') }}" alt="Место для вашего скина!">
+                <h3><i class="fas fa-plus-circle"></i> Место для вашего скина!</h3>
+                <p>Разместите любую картинку здесь за 100 ₽, и все будут по ней кликать! Мне в целом без разницы, что вы пришлёте, хоть голого себя - всё выложу!</p>
+                <p class="price"><i class="fas fa-coins"></i> <span class="price-value">Загрузка...</span></p>
+                <button class="buy-button"><i class="fas fa-cart-plus"></i> Купить</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/shop_skin.js') }}"></script>
+</body>
+</html>
